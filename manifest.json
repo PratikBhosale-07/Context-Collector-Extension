@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Context Collector",
+  "version": "0.4.0",
+  "description": "Collect the context of an AI chat and continue the work in another AI.",
+  "minimum_chrome_version": "114",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Context Collector"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "options_page": "settings/settings.html",
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "clipboardWrite"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.perplexity.ai/*",
+        "https://perplexity.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.com/*",
+        "https://www.copilot.com/*"
+      ],
+      "js": [
+        "content/sites.js",
+        "content/page-theme.js",
+        "content/markdown.js",
+        "content/readers/kit.js",
+        "content/readers/claude.js",
+        "content/readers/chatgpt.js",
+        "content/readers/gemini.js",
+        "content/readers/deepseek.js",
+        "content/readers/perplexity.js",
+        "content/readers/copilot.js",
+        "content/readers/generic.js",
+        "content/collector.js",
+        "content/input-finder.js",
+        "content/clipboard.js",
+        "content/actions.js",
+        "content/selection.js",
+        "content/floating-ui.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

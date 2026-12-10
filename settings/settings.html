@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Collector settings</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Context Collector settings</h1>
+      <p class="hint" id="saved" role="status">Changes save automatically.</p>
+    </header>
+
+    <section class="block">
+      <h2>Look</h2>
+      <fieldset>
+        <legend>Theme</legend>
+        <label class="choice"><input type="radio" name="theme" value="clean">
+          <span><strong>Clean and minimal</strong><span class="hint">Follows your browser's light or dark mode.</span></span></label>
+        <label class="choice"><input type="radio" name="theme" value="site">
+          <span><strong>Match the AI site</strong><span class="hint">Borrows the colors of the chat page you are on. Applies to the floating button and the side panel.</span></span></label>
+      </fieldset>
+    </section>
+
+    <section class="block">
+      <h2>Floating button</h2>
+      <label class="choice"><input type="checkbox" id="showFloating">
+        <span><strong>Show it on AI chat pages</strong><span class="hint">Turn this off if you only want to use the side panel.</span></span></label>
+      <fieldset>
+        <legend>Style</legend>
+        <label class="choice"><input type="radio" name="avatar" value="button" checked>
+          <span><strong>Button</strong></span></label>
+        <label class="choice"><input type="radio" name="avatar" value="pet" disabled>
+          <span><strong>Pixel pet</strong><span class="hint">An animal that sits in the corner, walks to the chat box and drops the context in. Arrives in the pet milestone.</span></span></label>
+      </fieldset>
+    </section>
+
+    <section class="block">
+      <h2>Collecting</h2>
+      <div class="field">
+        <label for="mode"><strong>How to shorten the chat</strong></label>
+        <select id="mode">
+          <option value="smart">Smart trimming, no AI</option>
+          <option value="raw">Full transcript, no shortening</option>
+          <option value="ai" disabled>AI summary (needs AI setup)</option>
+          <option value="combined" disabled>Trimming and AI summary (needs AI setup)</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Default size</legend>
+        <label class="choice"><input type="radio" name="preset" value="compact"><span><strong>Compact</strong><span class="hint">The shortest context. Cheapest for the next AI to read.</span></span></label>
+        <label class="choice"><input type="radio" name="preset" value="balanced"><span><strong>Balanced</strong><span class="hint">A good mix of detail and length.</span></span></label>
+        <label class="choice"><input type="radio" name="preset" value="detailed"><span><strong>Detailed</strong><span class="hint">Keeps the most detail.</span></span></label>
+      </fieldset>
+      <label class="choice"><input type="checkbox" id="quickCheck">
+        <span><strong>Ask me to confirm the goal and next step when unsure</strong><span class="hint">Used from milestone M5, when the extension is unsure about the goal or next step.</span></span></label>
+      <div class="field">
+        <label for="standing"><strong>Standing instructions</strong></label>
+        <textarea id="standing" maxlength="2000" placeholder="For example: answer in short paragraphs and explain things simply."></textarea>
+        <p class="hint">Added to every brief so the next AI follows your preferences.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Your data</h2>
+      <p>Everything is stored in this browser on this device. Nothing is sent anywhere.</p>
+      <div class="buttons">
+        <button class="btn" id="clear-history" type="button">Clear history</button>
+        <button class="btn" id="reset-all" type="button">Reset settings and history</button>
+      </div>
+    </section>
+
+    <footer class="page-foot hint" id="about"></footer>
+  </main>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.page { max-width: 640px; margin: 0 auto; padding: 32px 20px 56px; }
+.page-head { margin-bottom: 28px; }
+.page-head h1 { font-size: 22px; line-height: 1.2; margin-bottom: 4px; }
+.block { display: grid; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.block h2 { font-size: 15px; }
+fieldset { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.choice { display: flex; align-items: flex-start; gap: 10px; }
+.choice input { margin-top: 3px; }
+.choice span { display: grid; gap: 1px; }
+.field { display: grid; gap: 6px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.page-foot { margin-top: 12px; }
